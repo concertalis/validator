@@ -1,0 +1,80 @@
+constraint 0
+  rule: required
+  message: validator.required
+  runtime_only: false
+  paths: name
+  groups: default
+  keywords: required
+  params: -
+constraint 1
+  rule: length
+  message: validator.length
+  runtime_only: false
+  paths: user.name
+  groups: default
+  keywords: minLength,maxLength
+  params: min=3 max=64
+constraint 2
+  rule: length
+  message: validator.length
+  runtime_only: false
+  paths: user.bio
+  groups: create,update
+  keywords: minLength,maxLength
+  params: min=0 max=280
+constraint 3
+  rule: range
+  message: validator.range
+  runtime_only: false
+  paths: profile.age
+  groups: default
+  keywords: minimum,maximum
+  params: min=18 max=120
+constraint 4
+  rule: range
+  message: validator.range
+  runtime_only: false
+  paths: ratio
+  groups: default
+  keywords: minimum,maximum
+  params: min=0.5 max=1.5
+constraint 5
+  rule: range
+  message: validator.range
+  runtime_only: true
+  paths: code
+  groups: default
+  keywords: -
+  params: min=aaa max=zzz
+constraint 6
+  rule: pattern
+  message: validator.pattern
+  runtime_only: false
+  paths: user.email
+  groups: default
+  keywords: pattern
+  params: pattern=^[^@]+@[^@]+\.[^@]+$
+constraint 7
+  rule: enum
+  message: validator.enum
+  runtime_only: false
+  paths: state
+  groups: default
+  keywords: enum
+  params: value=pending value=active value=closed
+constraint 8
+  rule: length
+  message: acme.nickname_length
+  runtime_only: false
+  paths: nickname
+  groups: default
+  keywords: minLength,maxLength
+  params: min=1 max=32
+constraint 9
+  rule: even
+  message: validator.custom
+  runtime_only: true
+  paths: count
+  groups: default
+  keywords: -
+  params: -
