@@ -6,6 +6,16 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+
+### Fixed
+
+- The module builds from the published `github.com/concertalis/contracts`
+  v0.1.0 instead of a `replace` that pointed at a checkout beside this
+  repository. The stand-in was right while `contracts` was unpublished and
+  wrong the moment both repositories were public: `go build` failed with
+  "replacement directory ../contracts does not exist".
+
 ## [0.1.0] - 2026-12-02
 
 ### Added
