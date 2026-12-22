@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "id": "validator/create-user",
+  "id": "validator:create-user",
   "kind": "validator",
   "source": {
     "file": "internal/user/schema.go",

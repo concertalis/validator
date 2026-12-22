@@ -6,6 +6,15 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `descriptor.New` takes a validator name and `descriptor.Descriptor.ID` is a
+  kind-prefixed string (`validator:create-user`) instead of a
+  `contracts.QualifiedID`. The qualified identifier admits only a lowercase
+  alphabet, so a validator named after a Go type could not keep its spelling, and
+  the ID could disagree with `Kind`. `Validate` now checks the prefix and the
+  subject.
+
 ## [0.1.1] - 2026-12-03
 
 ### Fixed

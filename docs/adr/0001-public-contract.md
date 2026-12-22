@@ -405,23 +405,25 @@ func ConstraintsFrom(metadata []validator.Metadata) []Constraint
 
 type Descriptor struct {
 	SchemaVersion contracts.SchemaVersion
-	ID            contracts.QualifiedID
+	ID            string
 	Kind          string
 	Source        contracts.SourceSpan
 	Evidence      Evidence
 	Constraints   []Constraint
 }
 
-func New(id contracts.QualifiedID, source contracts.SourceSpan, evidence Evidence, metadata []validator.Metadata) Descriptor
+func New(name string, source contracts.SourceSpan, evidence Evidence, metadata []validator.Metadata) Descriptor
 func CurrentSchemaVersion() contracts.SchemaVersion
 
 func (d Descriptor) Validate() error
 func (d Descriptor) JSON() ([]byte, error)
 ```
 
-The record reuses `contracts.QualifiedID` and `contracts.SourceSpan` rather than declaring
-its own identifier and span types, so a reader parses one identifier form and one span shape
-across the ecosystem. `Constraint` is declared here because the descriptor JSON keys are
+The record reuses `contracts.SourceSpan` rather than declaring its own span type, so a reader
+parses one span shape across the ecosystem. `ID` is a kind-prefixed string
+(`validator:create-user`), not a `contracts.QualifiedID`; container ADR 0003 §4 fixes that
+grammar and the revision history below records why the qualified identifier was dropped.
+`Constraint` is declared here because the descriptor JSON keys are
 snake_case and are pinned by a golden file under `descriptor/testdata`; `validator.Metadata`
 keeps its Go spelling and is not itself a wire format. `Descriptor.JSON` renders indented
 JSON with a trailing newline, and `Descriptor.Validate` requires the descriptor kind, a
@@ -661,3 +663,11 @@ recorded here so section 6 remains the single list of the exported surface.
 - **2026-12-02 — the local tag keeps the `replace`.** `contracts` is unpublished,
   so the v0.1.0 tag builds from a checkout beside `../contracts`; dropping the
   `replace` belongs to the publish task, not to this tag (section 9).
+- **2026-12-03 — the descriptor ID is a kind-prefixed string.** `Descriptor.ID`
+  is a `string` and `New` takes a name instead of a `contracts.QualifiedID`. The
+  qualified identifier admits only a lowercase alphabet in each part, so a
+  validator named after a Go type could not be published under its own spelling,
+  and the "one identifier form" argument above only held while every subject was
+  an authored lowercase name. Container ADR 0003 §4 fixes the grammar
+  (`validator:create-user`); `Validate` now also requires the prefix to name the
+  kind. This changes an exported signature, so it is a v0.2.0 change.

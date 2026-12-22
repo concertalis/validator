@@ -17,6 +17,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/concertalis/contracts"
 
@@ -65,6 +66,23 @@ func (e Evidence) Validate() error {
 
 // ErrInvalid is wrapped by every malformed descriptor.
 var ErrInvalid = errors.New("descriptor: invalid descriptor")
+
+// validateID checks that a node ID names the validator kind and carries a
+// subject. The grammar is <kind-prefix>:<subject>, split at the first colon, and
+// container ADR 0003 §4 fixes it; nothing after the colon is read as structure.
+func validateID(id string) error {
+	prefix, subject, ok := strings.Cut(id, ":")
+	if !ok {
+		return errors.New("want <kind>:<subject>")
+	}
+	if prefix != NodeKindValidator {
+		return fmt.Errorf("prefix %q is not %q", prefix, NodeKindValidator)
+	}
+	if strings.TrimSpace(subject) == "" {
+		return errors.New("want a subject after the kind prefix")
+	}
+	return nil
+}
 
 // Param is one named constraint argument in canonical text.
 type Param struct {
@@ -141,7 +159,7 @@ func (c Constraint) validate() error {
 //nolint:govet // fieldalignment: the wire order is the contract
 type Descriptor struct {
 	SchemaVersion contracts.SchemaVersion `json:"schema_version"`
-	ID            contracts.QualifiedID   `json:"id"`
+	ID            string                  `json:"id"`
 	Kind          string                  `json:"kind"`
 	Source        contracts.SourceSpan    `json:"source"`
 	Evidence      Evidence                `json:"evidence"`
@@ -150,11 +168,12 @@ type Descriptor struct {
 
 // New builds a descriptor for a validator node. Kind is fixed to
 // NodeKindValidator and SchemaVersion to CurrentSchemaVersion, so a caller
-// cannot publish a node of another kind or an unversioned record.
-func New(id contracts.QualifiedID, source contracts.SourceSpan, evidence Evidence, metadata []validator.Metadata) Descriptor {
+// cannot publish a node of another kind or an unversioned record. The name
+// becomes the subject of the node ID: validator:create-user.
+func New(name string, source contracts.SourceSpan, evidence Evidence, metadata []validator.Metadata) Descriptor {
 	return Descriptor{
 		SchemaVersion: CurrentSchemaVersion(),
-		ID:            id,
+		ID:            NodeKindValidator + ":" + name,
 		Kind:          NodeKindValidator,
 		Source:        source,
 		Evidence:      evidence,
@@ -169,7 +188,7 @@ func (d Descriptor) Validate() error {
 	if err := d.SchemaVersion.Validate(); err != nil {
 		return fmt.Errorf("%w: schema version: %w", ErrInvalid, err)
 	}
-	if err := d.ID.Validate(); err != nil {
+	if err := validateID(d.ID); err != nil {
 		return fmt.Errorf("%w: identifier: %w", ErrInvalid, err)
 	}
 	if d.Kind != NodeKindValidator {

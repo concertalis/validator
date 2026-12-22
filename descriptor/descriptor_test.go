@@ -36,10 +36,6 @@ func createUserMetadata(t *testing.T) []validator.Metadata {
 // createUserDescriptor is the record the golden file pins.
 func createUserDescriptor(t *testing.T) descriptor.Descriptor {
 	t.Helper()
-	id, err := contracts.NewQualifiedID("validator", "create-user")
-	if err != nil {
-		t.Fatalf("NewQualifiedID() = %v, want nil", err)
-	}
 	source := contracts.SourceSpan{
 		File:        "internal/user/schema.go",
 		StartLine:   12,
@@ -47,7 +43,7 @@ func createUserDescriptor(t *testing.T) descriptor.Descriptor {
 		EndLine:     27,
 		EndColumn:   4,
 	}
-	return descriptor.New(id, source, descriptor.EvidenceVerifiedStatic, createUserMetadata(t))
+	return descriptor.New("create-user", source, descriptor.EvidenceVerifiedStatic, createUserMetadata(t))
 }
 
 func TestCurrentSchemaVersion(t *testing.T) {
@@ -113,9 +109,10 @@ func TestDescriptorValidateRejectsMalformedRecords(t *testing.T) {
 		"zero schema version": func(d *descriptor.Descriptor) {
 			d.SchemaVersion = contracts.SchemaVersion{}
 		},
-		"zero identifier": func(d *descriptor.Descriptor) { d.ID = contracts.QualifiedID{} },
-		"wrong kind":      func(d *descriptor.Descriptor) { d.Kind = "schema" },
-		"no source file":  func(d *descriptor.Descriptor) { d.Source = contracts.SourceSpan{} },
+		"zero identifier":             func(d *descriptor.Descriptor) { d.ID = "" },
+		"identifier for another kind": func(d *descriptor.Descriptor) { d.ID = "service:create-user" },
+		"wrong kind":                  func(d *descriptor.Descriptor) { d.Kind = "schema" },
+		"no source file":              func(d *descriptor.Descriptor) { d.Source = contracts.SourceSpan{} },
 		"observed runtime": func(d *descriptor.Descriptor) {
 			d.Evidence = descriptor.Evidence("observed runtime")
 		},
