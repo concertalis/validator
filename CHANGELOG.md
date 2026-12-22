@@ -4,16 +4,32 @@ All notable changes to Validator are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres
 to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-22
 
 ### Changed
 
-- `descriptor.New` takes a validator name and `descriptor.Descriptor.ID` is a
-  kind-prefixed string (`validator:create-user`) instead of a
-  `contracts.QualifiedID`. The qualified identifier admits only a lowercase
-  alphabet, so a validator named after a Go type could not keep its spelling, and
-  the ID could disagree with `Kind`. `Validate` now checks the prefix and the
-  subject.
+- **Breaking:** `descriptor.New` takes a validator name and
+  `descriptor.Descriptor.ID` is a kind-prefixed string (`validator:create-user`)
+  instead of a `contracts.QualifiedID`. The qualified identifier admits only a
+  lowercase alphabet, so a validator named after a Go type could not keep its
+  spelling, and the ID could disagree with `Kind`. `Validate` now checks the
+  prefix and the subject.
+
+  Before:
+
+  ```go
+  id, err := contracts.NewQualifiedID("validator", "create-user")
+  if err != nil {
+      return err
+  }
+  record := descriptor.New(id, source, descriptor.EvidenceVerifiedStatic, schema.Metadata())
+  ```
+
+  After:
+
+  ```go
+  record := descriptor.New("create-user", source, descriptor.EvidenceVerifiedStatic, schema.Metadata())
+  ```
 
 ## [0.1.1] - 2026-12-03
 

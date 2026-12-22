@@ -6,8 +6,8 @@ constraint metadata. It is for the authors of applications, HTTP layers and
 form renderers who need a validation result another component can read, rather
 than a message string formatted at the call site.
 
-> **Status: v0.1.0.** The public API is implemented and tested; the
-> [public contract ADR](adr/0001-public-contract.md) fixes the v0.1.0 surface.
+> **Status: v0.2.0.** The public API is implemented and tested; the
+> [public contract ADR](adr/0001-public-contract.md) fixes the v0.2.0 surface.
 
 ## What belongs here
 

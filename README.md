@@ -4,7 +4,7 @@
 
 Typed validation constraints, field paths, groups and machine-readable constraint metadata.
 
-> **Status: v0.1.0.** The surface is fixed by
+> **Status: v0.2.0.** The surface is fixed by
 > [ADR 0001](docs/adr/0001-public-contract.md). A later minor version may add
 > identifiers and fields; a removal or a signature change is a major version.
 
@@ -76,7 +76,7 @@ fmt.Println(length.Rule, length.RuntimeOnly()) // length false
 A schema's metadata can be published as a versioned intelligence descriptor:
 
 ```go
-record := descriptor.New(id, source, descriptor.EvidenceVerifiedStatic, schema.Metadata())
+record := descriptor.New("create-user", source, descriptor.EvidenceVerifiedStatic, schema.Metadata())
 data, err := record.JSON()
 ```
 
@@ -92,7 +92,7 @@ if err := conformance.CheckPresence(validator.Length[string]("name", 3, 64), cas
 }
 ```
 
-## What v0.1.0 does not do
+## What v0.2.0 does not do
 
 - No struct tags and no reflection over values: an accessor per validated field,
   checked at compile time.
@@ -103,7 +103,7 @@ if err := conformance.CheckPresence(validator.Length[string]("name", 3, 64), cas
 - No global rule registry, no implicit I/O and no diagnostics: `contracts` owns
   the diagnostic shape and `http` maps violations to it.
 - No slice length, map length or `time.Time` ordering in the built-ins. Those are
-  custom rules in v0.1.0.
+  custom rules in v0.2.0.
 
 ## Place in the ecosystem
 
