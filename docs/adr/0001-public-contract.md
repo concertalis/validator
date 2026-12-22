@@ -671,3 +671,7 @@ recorded here so section 6 remains the single list of the exported surface.
   an authored lowercase name. Container ADR 0003 §4 fixes the grammar
   (`validator:create-user`); `Validate` now also requires the prefix to name the
   kind. This changes an exported signature, so it is a v0.2.0 change.
+- **2026-12-22 — breaking changes before v1.0 are minor versions.** Section 11
+  called a removal, a signature change or a semantic change to presence handling
+  a major version. That rule applies from v1.0. Until then such a change is a
+  minor version, and the changelog marks it as breaking; v0.2.0 is the first.

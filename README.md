@@ -5,8 +5,8 @@
 Typed validation constraints, field paths, groups and machine-readable constraint metadata.
 
 > **Status: v0.2.0.** The surface is fixed by
-> [ADR 0001](docs/adr/0001-public-contract.md). A later minor version may add
-> identifiers and fields; a removal or a signature change is a major version.
+> [ADR 0001](docs/adr/0001-public-contract.md). Before v1.0 a minor version may
+> contain breaking changes, which the [changelog](CHANGELOG.md) marks.
 
 ## Module
 
